@@ -44,3 +44,49 @@ private fun withItemText(itemText: String): Matcher<View> {
         }
     }
 ```
+
+
+## Create file in mock folder
+
+Injection.java
+```
+public class Injection {
+    public static ImageStorage provideImageFile() {
+        return new FakeImageFile();
+    }
+
+    public static NoteRepository provideNotesRepository() {
+        return new InMemoryNotesRepository(new FakeNoteServiceApi());
+    }
+}
+```
+
+FakeNoteServiceApi.java
+```
+class FakeNoteServiceApi implements NoteServiceApi {
+    private static final Map<String, Note> NOTES_SERVICE_DATA = new HashMap<>();
+
+    @Override
+    public void getAllNotes(NotesServiceCallback<List<Note>> callback) {
+        callback.onLoaded(Lists.newArrayList(NOTES_SERVICE_DATA.values()));
+    }
+
+    @Override
+    public void getNote(String noteId, NotesServiceCallback<Note> callback) {
+        Note note = NOTES_SERVICE_DATA.get(noteId);
+        callback.onLoaded(note);
+    }
+
+    @Override
+    public void saveNote(Note note) {
+        NOTES_SERVICE_DATA.put(note.getId(), note);
+    }
+
+    @VisibleForTesting
+    public static void addNotes(Note... notes) {
+        for (Note note : notes) {
+            NOTES_SERVICE_DATA.put(note.getId(), note);
+        }
+    }
+}
+```
