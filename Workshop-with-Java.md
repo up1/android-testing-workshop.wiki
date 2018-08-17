@@ -1,3 +1,5 @@
+## https://goo.gl/w7uh88
+
 ### 1. Add dependencies in /app/buils.gradle
 ```
 androidTestImplementation 'com.android.support.test:runner:1.0.2'
